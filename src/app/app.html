@@ -1,0 +1,280 @@
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="#inizio" aria-label="Torna all'inizio">Giorgio<span>.</span>ts</a>
+    <nav class="links">
+      <a href="#profilo">Profilo</a>
+      <a href="#approccio">Approccio</a>
+      <a href="#progetti">Progetti</a>
+      <a href="#percorso">Percorso</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="inizio" class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="status-dot"></span> Junior Full-Stack · .NET Backend</span>
+      <h1>Ciao, sono Giorgio.<br /><span>Costruisco software</span> con cura.</h1>
+      <p>
+        Sviluppatore junior orientato al backend .NET e al frontend Angular.
+        Mi piace trasformare problemi concreti in applicazioni affidabili e facili da usare.
+      </p>
+      <div class="hero-actions">
+        <a class="cta" href="#progetti">Esplora i progetti <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="mailto:Giorgio.smaldino@gmail.com">Scrivimi <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-note" aria-label="Aree di interesse">
+      <span class="note-label">Focus</span>
+      <strong>Backend &amp; Web</strong>
+      <div class="focus-list">
+        <span><i></i> API e architetture .NET</span>
+        <span><i></i> Esperienze Angular</span>
+        <span><i></i> Dati e concorrenza</span>
+      </div>
+      <span class="note-index">01 — 03</span>
+    </div>
+  </section>
+
+  <section id="profilo" class="profile-section">
+    <div class="section-kicker">01 / Profilo</div>
+    <div class="profile-copy">
+      <h2>Dal problema alla soluzione,<br />una riga di codice alla volta.</h2>
+      <p>
+        Nei miei progetti curo sia le fondamenta — API, persistenza e gestione della
+        concorrenza — sia l’esperienza di chi usa l’applicazione. Continuo a imparare
+        costruendo e testando prodotti completi.
+      </p>
+      <div class="skills-group" aria-label="Tecnologie e basi accademiche">
+        <span class="skills-label">Stack attuale</span>
+        <div class="skills">
+          <span>.NET</span><span>C#</span><span>Angular</span><span>TypeScript</span>
+          <span>EF Core</span><span>SQL</span><span>xUnit</span>
+        </div>
+        <span class="skills-label">Fondamenta accademiche</span>
+        <div class="skills skills-academic">
+          <span>Modellazione E/R</span><span>SQL</span><span>C++</span><span>Java</span>
+          <span>Python</span><span>HTML/CSS/JavaScript/PHP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approccio" class="quality-section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">02 / Come lavoro</div>
+        <h2>Il mio approccio</h2>
+      </div>
+      <p class="quality-intro">Scelte tecniche semplici da capire, verificare e mantenere.</p>
+    </div>
+    <div class="quality-grid">
+      <article class="quality-card">
+        <span class="quality-number">01</span>
+        <h3>Architettura</h3>
+        <p>Modellazione E/R, SQL e separazione dei livelli, applicate nell’API 4Students.</p>
+      </article>
+      <article class="quality-card">
+        <span class="quality-number">02</span>
+        <h3>Auth &amp; sicurezza</h3>
+        <p>JWT, BCrypt e isolamento dei dati per utente nei progetti backend.</p>
+      </article>
+      <article class="quality-card">
+        <span class="quality-number">03</span>
+        <h3>Test automatici</h3>
+        <p>xUnit con SQLite per UniRoom e Vitest per GestionaleRicette.</p>
+      </article>
+      <article class="quality-card">
+        <span class="quality-number">04</span>
+        <h3>CI/CD</h3>
+        <p>GitHub Actions esegue test e build prima di pubblicare su GitHub Pages.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="progetti">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">03 / Lavori selezionati</div>
+        <h2>Progetti</h2>
+      </div>
+      <div class="filters">
+        <button type="button" [class.active]="filter() === 'all'" (click)="setFilter('all')">Tutti</button>
+        <button type="button" [class.active]="filter() === 'backend'" (click)="setFilter('backend')">Backend .NET</button>
+        <button type="button" [class.active]="filter() === 'frontend'" (click)="setFilter('frontend')">Frontend Angular</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (project of filteredProjects(); track project.id) {
+        <article class="card">
+          <div class="media">
+            @if (project.imageUrl && !imageFailed(project.id)) {
+              <img
+                [src]="project.imageUrl"
+                [alt]="project.imageAlt ?? project.name"
+                (error)="onImageError(project.id)"
+              />
+            } @else if (project.imageUrl) {
+              <div class="image-fallback" role="img" aria-label="Anteprima non disponibile">
+                <span>{{ project.name }}</span>
+                <small>Anteprima non disponibile</small>
+              </div>
+            } @else if (currentSample(project); as sample) {
+              <div class="api-box">
+                <div class="api-bar">
+                  <span>{{ project.name }} API</span>
+                  <div class="api-tabs">
+                    @for (s of project.apiSamples; track s.id) {
+                      <button
+                        type="button"
+                        [class.active]="s.id === sample.id"
+                        (click)="selectEndpoint(project.id, s.id)"
+                      >
+                        {{ s.label }}
+                      </button>
+                    }
+                  </div>
+                </div>
+                <pre><code><strong>{{ sample.method }}</strong> {{ sample.path }}
+<span class="ok">{{ sample.status }}</span>
+
+{{ sample.body }}</code></pre>
+              </div>
+            } @else {
+              <div class="project-placeholder">
+<span>{{ project.name }}</span>
+<small>{{ project.role }}</small>
+              </div>
+            }
+          </div>
+
+          <div class="body">
+            <span class="role">{{ project.role }}</span>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.summary }}</p>
+            <div class="tags">
+              @for (tech of project.stack; track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
+            </div>
+            <div class="actions">
+              <button type="button" class="ghost" (click)="openModal(project)">Dettagli</button>
+              @if (project.repoUrl) {
+                <a [href]="project.repoUrl" target="_blank" rel="noopener">GitHub →</a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="percorso" class="quality-section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">04 / Formazione &amp; Percorso</div>
+        <h2>Il mio percorso</h2>
+      </div>
+      <p class="quality-intro">Le basi e i primi percorsi prima dei progetti sopra.</p>
+    </div>
+    <div class="quality-grid background-grid">
+      <article class="quality-card">
+        <span class="quality-number">Formazione &amp; Certificazioni</span>
+        <div class="education-items">
+          <article class="education-entry education-current">
+            <div class="education-heading">
+              <h3>Corso ITS — corso developer full stack</h3>
+              <span class="education-badge">In corso</span>
+            </div>
+            <p class="education-meta">Apuliadigital maker · In corso</p>
+            <p class="education-description">Percorso orientato allo sviluppo software Full-Stack, con focus su .NET e Angular.</p>
+          </article>
+          <article class="education-entry">
+            <div class="education-heading">
+              <h3>Diploma in Informatica e Telecomunicazioni</h3>
+            </div>
+            <p class="education-meta">IISS Colamonico Chiarulli · Acquaviva delle Fonti (BA)</p>
+          </article>
+        </div>
+        <ul class="background-list">
+          <li><strong>Certificazioni Cisco</strong> — Introduction to Cybersecurity (2022) · Cybersecurity Essentials (2023)</li>
+        </ul>
+      </article>
+      <article class="quality-card">
+        <span class="quality-number">Esperienze &amp; PCTO</span>
+        <ul class="timeline">
+          @for (item of pctoExperiences; track item.period) {
+            <li>
+              <span class="timeline-period">{{ item.period }}</span>
+              <div>
+                <h3>{{ item.organization }}</h3>
+                <p>{{ item.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+@if (selectedProject(); as modal) {
+  <div class="backdrop" (click)="closeModal()">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="closeModal()"
+    >
+      <div class="modal-head">
+        <h3 id="modal-title">{{ modal.name }} — Dettagli tecnici</h3>
+        <button type="button" aria-label="Chiudi dettagli" (click)="closeModal()">×</button>
+      </div>
+      <p>{{ modal.summary }}</p>
+      <dl class="project-details">
+        <div>
+          <dt>Problema</dt>
+          <dd>{{ modal.details.problem }}</dd>
+        </div>
+        <div>
+          <dt>Decisione tecnica</dt>
+          <dd>{{ modal.details.decision }}</dd>
+        </div>
+        <div>
+          <dt>Verifica / Test</dt>
+          <dd>{{ modal.details.verification }}</dd>
+        </div>
+      </dl>
+      @if (modal.repoUrl) {
+        <a class="cta" [href]="modal.repoUrl" target="_blank" rel="noopener">Apri repository →</a>
+      }
+    </div>
+  </div>
+}
+
+<section id="contatti" class="contact-section">
+  <div class="container contact-inner">
+    <div class="section-kicker">05 / Contatti</div>
+    <h2>Hai un progetto in mente?</h2>
+    <p class="contact-area">Area · {{ area }}</p>
+    <p>Parliamone. Puoi contattarmi via email o LinkedIn, mi farà piacere conoscerti.</p>
+    <div class="contact-links">
+      <a class="contact-link" [href]="'mailto:' + email">{{ email }}</a>
+      <button class="contact-link copy-button" type="button" data-copy-email (click)="copyEmail()">
+        {{ emailCopyStatus() ?? 'Copia email' }}
+      </button>
+      <a class="contact-link" [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="contact-link" href="https://github.com/Giorgionos" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <p class="copy-feedback" aria-live="polite">{{ emailCopyStatus() }}</p>
+  </div>
+</section>
+
+<footer class="container footer">
+  <span>© 2026 Giorgio Smaldino</span>
+  <a href="#inizio">Torna all’inizio ↑</a>
+</footer>
