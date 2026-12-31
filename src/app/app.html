@@ -107,24 +107,24 @@
     </div>
 
     <div class="grid">
-      @for (project of filteredProjects(); track project.id) {
+      @for (project of filteredProjects(); track project.slug) {
         <article class="card">
           <div class="media">
-            @if (project.imageUrl && !imageFailed(project.id)) {
+            @if (project.images.length > 0 && !imageFailed(project.id)) {
               <img
-                [src]="project.imageUrl"
-                [alt]="project.imageAlt ?? project.name"
+                [src]="project.images[0]"
+                [alt]="project.title"
                 (error)="onImageError(project.id)"
               />
-            } @else if (project.imageUrl) {
+            } @else if (project.images.length > 0) {
               <div class="image-fallback" role="img" aria-label="Anteprima non disponibile">
-                <span>{{ project.name }}</span>
+                <span>{{ project.title }}</span>
                 <small>Anteprima non disponibile</small>
               </div>
             } @else if (currentSample(project); as sample) {
               <div class="api-box">
                 <div class="api-bar">
-                  <span>{{ project.name }} API</span>
+                  <span>{{ project.title }} API</span>
                   <div class="api-tabs">
                     @for (s of project.apiSamples; track s.id) {
                       <button
@@ -144,26 +144,30 @@
               </div>
             } @else {
               <div class="project-placeholder">
-<span>{{ project.name }}</span>
-<small>{{ project.role }}</small>
+<span>{{ project.title }}</span>
+<small>{{ project.role ?? 'Progetto' }}</small>
               </div>
             }
           </div>
 
           <div class="body">
-            <span class="role">{{ project.role }}</span>
-            <h3>{{ project.name }}</h3>
+            @if (project.role) {
+              <span class="role">{{ project.role }}</span>
+            }
+            <h3>{{ project.title }}</h3>
             <p>{{ project.summary }}</p>
             <div class="tags">
-              @for (tech of project.stack; track tech) {
+              @for (tech of project.tech; track tech) {
                 <span class="tag">{{ tech }}</span>
               }
             </div>
             <div class="actions">
-              <button type="button" class="ghost" (click)="openModal(project)">Dettagli</button>
-              @if (project.repoUrl) {
-                <a [href]="project.repoUrl" target="_blank" rel="noopener">GitHub →</a>
-              }
+              <button
+                type="button"
+                class="ghost"
+                aria-haspopup="dialog"
+                (click)="openModal(project)"
+              >Approfondisci <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </article>
@@ -221,39 +225,7 @@
 </main>
 
 @if (selectedProject(); as modal) {
-  <div class="backdrop" (click)="closeModal()">
-    <div
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-      (click)="$event.stopPropagation()"
-      (keydown.escape)="closeModal()"
-    >
-      <div class="modal-head">
-        <h3 id="modal-title">{{ modal.name }} — Dettagli tecnici</h3>
-        <button type="button" aria-label="Chiudi dettagli" (click)="closeModal()">×</button>
-      </div>
-      <p>{{ modal.summary }}</p>
-      <dl class="project-details">
-        <div>
-          <dt>Problema</dt>
-          <dd>{{ modal.details.problem }}</dd>
-        </div>
-        <div>
-          <dt>Decisione tecnica</dt>
-          <dd>{{ modal.details.decision }}</dd>
-        </div>
-        <div>
-          <dt>Verifica / Test</dt>
-          <dd>{{ modal.details.verification }}</dd>
-        </div>
-      </dl>
-      @if (modal.repoUrl) {
-        <a class="cta" [href]="modal.repoUrl" target="_blank" rel="noopener">Apri repository →</a>
-      }
-    </div>
-  </div>
+  <app-project-case-study [project]="modal" (close)="closeModal()" />
 }
 
 <section id="contatti" class="contact-section">

@@ -169,21 +169,6 @@ h3 { margin: 0.35rem 0 0.5rem; font-size: 1.2rem; }
 .timeline h3 { margin: 0 0 0.25rem; font-size: 0.96rem; }
 .timeline p { margin: 0; }
 
-.backdrop {
-  position: fixed; inset: 0; background: rgba(5, 7, 12, 0.78);
-  display: grid; place-items: center; padding: 1rem; z-index: 50;
-}
-.modal {
-  background: #131620; border: 1px solid #252b3d; border-radius: 14px;
-  width: min(560px, 100%); padding: 1.5rem;
-  ul { margin: 0.75rem 0 1.25rem 1.2rem; display: grid; gap: 0.35rem; }
-}
-.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
-.modal-head button { flex: 0 0 auto; width: 2rem; height: 2rem; color: #a7b0c5; border: 1px solid #252b3d; border-radius: 8px; transition: color 160ms ease, border-color 160ms ease; &:hover { color: #4ade80; border-color: #4ade80; } }
-.project-details { display: grid; gap: 0.9rem; margin: 1.25rem 0; }
-.project-details div { padding-left: 0.85rem; border-left: 2px solid rgba(74, 222, 128, 0.5); }
-.project-details dt { color: #4ade80; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.25rem; }
-.project-details dd { color: #a7b0c5; font-size: 0.9rem; line-height: 1.6; margin: 0; }
 .cta {
   display: inline-block; padding: 0.65rem 1.1rem; border-radius: 10px;
   background: #4ade80; color: #09130d; font-weight: 700;

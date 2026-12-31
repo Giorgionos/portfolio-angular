@@ -22,18 +22,80 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Ciao, sono Giorgio.');
   });
 
-  it('should show the four featured projects and their three technical details', async () => {
+  it('should open a case study from a project card and close it with Escape', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelectorAll('.card')).toHaveLength(4);
-    expect(compiled.textContent).toContain('GestionaleRicette');
+    expect(compiled.textContent).toContain('Gestionale Ricette');
+    expect(compiled.querySelectorAll('.actions a')).toHaveLength(0);
+    expect(compiled.querySelectorAll('.actions .ghost')).toHaveLength(4);
+    expect(compiled.textContent).toContain('Approfondisci');
 
     compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
     fixture.detectChanges();
-    expect(compiled.querySelectorAll('.project-details dt')).toHaveLength(3);
+    expect(compiled.querySelector('[role="dialog"]')).toBeTruthy();
+    expect(compiled.querySelector('#case-study-title')?.textContent).toContain('4Students');
+    expect(compiled.textContent).toContain('Panoramica');
+    expect(compiled.textContent).toContain('Funzionalità / Cosa ho realizzato');
+    expect(compiled.querySelectorAll('.case-features li')).toHaveLength(6);
+    expect(compiled.querySelector('.case-actions a')).toBeNull();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+
+    compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
+    fixture.detectChanges();
+    compiled.querySelector<HTMLButtonElement>('.case-close')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+
+    compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
+    fixture.detectChanges();
+    compiled.querySelector<HTMLElement>('.backdrop')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('should show a relative-path image gallery in the project case study', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.card'));
+    const uniRoomCard = cards.find((card) => card.textContent?.includes('UniRoom'));
+    const imagePath = uniRoomCard?.querySelector('img')?.getAttribute('src');
+
+    expect(imagePath).toBe('projects/uniroom/uniroom-aule.png');
+    expect(imagePath?.startsWith('/')).toBe(false);
+
+    uniRoomCard?.querySelector<HTMLButtonElement>('.ghost')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.case-featured-image img')?.getAttribute('src')).toBe(imagePath);
+    const uniRoomThumbnails = compiled.querySelectorAll<HTMLButtonElement>('.case-thumbnail');
+    expect(uniRoomThumbnails).toHaveLength(3);
+    uniRoomThumbnails[2].click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.case-featured-image img')?.getAttribute('src')).toBe(
+      'projects/uniroom/uniroom-prenotazione2.png'
+    );
+
+    compiled.querySelector<HTMLButtonElement>('.case-close')?.click();
+    fixture.detectChanges();
+    const cinePulseCard = cards.find((card) => card.textContent?.includes('CinePulse'));
+    cinePulseCard?.querySelector<HTMLButtonElement>('.ghost')?.click();
+    fixture.detectChanges();
+    const cinePulseThumbnails = compiled.querySelectorAll<HTMLButtonElement>('.case-thumbnail');
+    expect(cinePulseThumbnails).toHaveLength(4);
+    expect(cinePulseThumbnails[0].getAttribute('aria-pressed')).toBe('true');
+    expect(
+      Array.from(cinePulseThumbnails).every((thumbnail) =>
+        thumbnail.querySelector('img')?.getAttribute('src')?.startsWith('projects/cinepulse/')
+      )
+    ).toBe(true);
   });
 
   it('should report when the contact email is copied', async () => {
@@ -59,12 +121,12 @@ describe('App', () => {
   it('should replace a broken project image with a fallback', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const image = (fixture.nativeElement as HTMLElement).querySelector('img') as HTMLImageElement;
+    const image = (fixture.nativeElement as HTMLElement).querySelector('.media img') as HTMLImageElement;
     image.dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Anteprima non disponibile');
-    expect(fixture.nativeElement.querySelectorAll('img')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelectorAll('.media img')).toHaveLength(1);
   });
 
   it('should show academic foundations alongside the current stack', async () => {

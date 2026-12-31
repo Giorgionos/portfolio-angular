@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { PROJECTS } from './data/projects.data';
-import { ApiSample, ProjectCategory, ProjectItem } from './models/project.model';
+import { ApiSample, Project, ProjectCategory } from './models/project.model';
+import { ProjectCaseStudy } from './project-case-study/project-case-study';
 
 type FilterValue = 'all' | ProjectCategory;
 
@@ -13,6 +14,7 @@ interface PctoItem {
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [ProjectCaseStudy],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -35,7 +37,7 @@ export class App {
     }
   ];
   protected readonly filter = signal<FilterValue>('all');
-  protected readonly selectedProject = signal<ProjectItem | null>(null);
+  protected readonly selectedProject = signal<Project | null>(null);
   protected readonly failedImages = signal<Record<string, boolean>>({});
   protected readonly activeEndpoint = signal<Record<string, ApiSample['id']>>({
     '4students': 'login'
@@ -56,7 +58,7 @@ export class App {
     this.activeEndpoint.update((prev) => ({ ...prev, [projectId]: endpoint }));
   }
 
-  protected currentSample(project: ProjectItem): ApiSample | undefined {
+  protected currentSample(project: Project): ApiSample | undefined {
     const id = this.activeEndpoint()[project.id] ?? 'login';
     return project.apiSamples?.find((s) => s.id === id) ?? project.apiSamples?.[0];
   }
@@ -85,7 +87,7 @@ export class App {
     }
   }
 
-  protected openModal(project: ProjectItem): void {
+  protected openModal(project: Project): void {
     this.selectedProject.set(project);
   }
 

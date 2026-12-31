@@ -1,0 +1,81 @@
+<div class="backdrop" (click)="close.emit()">
+  <section
+    class="case-study"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="case-study-title"
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="case-header">
+      <div class="case-heading">
+        @if (project().role) {
+          <span class="case-role">{{ project().role }}</span>
+        }
+        <h2 id="case-study-title">{{ project().title }}</h2>
+        <p class="case-summary">{{ project().summary }}</p>
+      </div>
+      <button type="button" class="case-close" aria-label="Chiudi approfondimento" (click)="close.emit()">×</button>
+    </header>
+
+    <div class="case-stack" aria-label="Stack tecnologico">
+      @for (tech of project().tech; track tech) {
+        <span class="case-tag">{{ tech }}</span>
+      }
+    </div>
+
+    @if (project().images.length > 0 && !imageUnavailable()) {
+      <div class="case-gallery">
+        <figure class="case-featured-image">
+          <img
+            [src]="project().images[activeImageIndex()]"
+            [alt]="project().title + ' — schermata ' + (activeImageIndex() + 1)"
+            (error)="onImageError()"
+          />
+        </figure>
+        <div class="case-thumbnails" role="group" [attr.aria-label]="'Galleria immagini: ' + project().title">
+          @for (image of project().images; track image; let index = $index) {
+            <button
+              type="button"
+              class="case-thumbnail"
+              [class.active]="activeImageIndex() === index"
+              [attr.aria-label]="'Mostra immagine ' + (index + 1)"
+              [attr.aria-pressed]="activeImageIndex() === index"
+              (click)="setActiveImage(index)"
+            >
+              <img [src]="image" alt="" loading="lazy" (error)="onImageError()" />
+            </button>
+          }
+        </div>
+      </div>
+    } @else if (project().images.length > 0) {
+      <p class="case-image-fallback">Le immagini di anteprima non sono disponibili.</p>
+    }
+
+    <div class="case-content">
+      <section class="case-section">
+        <h3>Panoramica</h3>
+        <p>{{ project().overview }}</p>
+      </section>
+      <section class="case-section">
+        <h3>Funzionalità / Cosa ho realizzato</h3>
+        <ul class="case-features">
+          @for (feature of project().features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    @if (project().repoUrl || project().liveUrl) {
+      <footer class="case-actions">
+        @if (project().repoUrl) {
+          <a class="case-action" [href]="project().repoUrl" target="_blank" rel="noopener noreferrer">Codice GitHub ↗</a>
+        }
+        @if (project().liveUrl) {
+          <a class="case-action primary" [href]="project().liveUrl" target="_blank" rel="noopener noreferrer">Demo Live ↗</a>
+        }
+      </footer>
+    }
+  </section>
+</div>

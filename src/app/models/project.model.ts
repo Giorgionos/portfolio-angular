@@ -9,20 +9,18 @@ export interface ApiSample {
   body: string;
 }
 
-export interface ProjectItem {
+export interface Project {
   id: '4students' | 'uniroom' | 'cinepulse' | 'gestionale-ricette';
-  name: string;
-  role: string;
+  slug: string;
+  title: string;
+  role?: string;
   category: ProjectCategory;
   summary: string;
-  stack: string[];
+  overview: string;
+  tech: string[];
+  features: string[];
+  images: string[];
   repoUrl?: string;
-  imageUrl?: string;
-  imageAlt?: string;
-  details: {
-    problem: string;
-    decision: string;
-    verification: string;
-  };
+  liveUrl?: string;
   apiSamples?: ApiSample[];
 }
