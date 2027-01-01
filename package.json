@@ -17,7 +17,11 @@
     "@angular/forms": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
     "@angular/router": "^22.0.0",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
     "rxjs": "~7.8.0",
+    "simple-icons": "^16.42.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

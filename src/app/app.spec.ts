@@ -1,111 +1,113 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
-import { App } from './app';
+import { HomePage } from './home-page/home-page';
+import { routes } from './app.routes';
 
-describe('App', () => {
+describe('HomePage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [HomePage],
+      providers: [provideRouter(routes)]
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Ciao, sono Giorgio.');
-  });
-
-  it('should open a case study from a project card and close it with Escape', async () => {
-    const fixture = TestBed.createComponent(App);
+  it('renders the portfolio introduction and dedicated project links', async () => {
+    const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelectorAll('.card')).toHaveLength(4);
-    expect(compiled.textContent).toContain('Gestionale Ricette');
-    expect(compiled.querySelectorAll('.actions a')).toHaveLength(0);
-    expect(compiled.querySelectorAll('.actions .ghost')).toHaveLength(4);
-    expect(compiled.textContent).toContain('Approfondisci');
-
-    compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('[role="dialog"]')).toBeTruthy();
-    expect(compiled.querySelector('#case-study-title')?.textContent).toContain('4Students');
-    expect(compiled.textContent).toContain('Panoramica');
-    expect(compiled.textContent).toContain('Funzionalità / Cosa ho realizzato');
-    expect(compiled.querySelectorAll('.case-features li')).toHaveLength(6);
-    expect(compiled.querySelector('.case-actions a')).toBeNull();
-
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    fixture.detectChanges();
-    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
-
-    compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
-    fixture.detectChanges();
-    compiled.querySelector<HTMLButtonElement>('.case-close')?.click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
-
-    compiled.querySelector<HTMLButtonElement>('.card .ghost')?.click();
-    fixture.detectChanges();
-    compiled.querySelector<HTMLElement>('.backdrop')?.click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
-  });
-
-  it('should show a relative-path image gallery in the project case study', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.card'));
-    const uniRoomCard = cards.find((card) => card.textContent?.includes('UniRoom'));
-    const imagePath = uniRoomCard?.querySelector('img')?.getAttribute('src');
-
-    expect(imagePath).toBe('projects/uniroom/uniroom-aule.png');
-    expect(imagePath?.startsWith('/')).toBe(false);
-
-    uniRoomCard?.querySelector<HTMLButtonElement>('.ghost')?.click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('.case-featured-image img')?.getAttribute('src')).toBe(imagePath);
-    const uniRoomThumbnails = compiled.querySelectorAll<HTMLButtonElement>('.case-thumbnail');
-    expect(uniRoomThumbnails).toHaveLength(3);
-    uniRoomThumbnails[2].click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('.case-featured-image img')?.getAttribute('src')).toBe(
-      'projects/uniroom/uniroom-prenotazione2.png'
+    expect(compiled.querySelector('h1')?.textContent).toContain('Idee chiare');
+    expect(compiled.querySelector('.profile-copy')?.textContent).toContain('Sono Giorgio');
+    expect(compiled.querySelector('.hero-quote blockquote')?.textContent).toContain(
+      'Imparo soprattutto facendo'
     );
-
-    compiled.querySelector<HTMLButtonElement>('.case-close')?.click();
-    fixture.detectChanges();
-    const cinePulseCard = cards.find((card) => card.textContent?.includes('CinePulse'));
-    cinePulseCard?.querySelector<HTMLButtonElement>('.ghost')?.click();
-    fixture.detectChanges();
-    const cinePulseThumbnails = compiled.querySelectorAll<HTMLButtonElement>('.case-thumbnail');
-    expect(cinePulseThumbnails).toHaveLength(4);
-    expect(cinePulseThumbnails[0].getAttribute('aria-pressed')).toBe('true');
-    expect(
-      Array.from(cinePulseThumbnails).every((thumbnail) =>
-        thumbnail.querySelector('img')?.getAttribute('src')?.startsWith('projects/cinepulse/')
-      )
-    ).toBe(true);
+    expect(compiled.querySelector('.hero-quote')).toBeTruthy();
+    expect(compiled.textContent).toContain('Junior Full-Stack / .NET Developer');
+    expect(compiled.querySelectorAll('.project-card')).toHaveLength(5);
+    expect(compiled.querySelectorAll('.project-link')).toHaveLength(5);
+    expect(compiled.querySelector('.project-link')?.getAttribute('href')).toBe('/projects/4students');
+    const projectCards = compiled.querySelectorAll<HTMLElement>('.project-card');
+    expect(projectCards[4].querySelector('h3')?.textContent).toBe('StockFlow');
+    expect(projectCards[4].querySelector('.media-index')?.textContent).toBe('05 / 05');
+    expect(projectCards[4].textContent).toContain('In lavorazione');
+    expect(projectCards[4].querySelector('.project-link')?.textContent).toContain('Approfondisci');
+    expect(projectCards[4].querySelector('.project-link')?.getAttribute('href')).toBe('/projects/stockflow');
+    expect(projectCards[4].querySelector('.project-tech-logos')?.getAttribute('aria-label')).toContain('React');
+    expect(projectCards[4].querySelector('.project-tech-logos svg')?.getAttribute('title')).toBe('React');
+    expect(compiled.querySelectorAll('.project-card a[href*="github.com"]')).toHaveLength(0);
+    expect(compiled.querySelector('#profilo')?.compareDocumentPosition(compiled.querySelector('#percorso')!))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(compiled.querySelector('#percorso .journey-layout')).toBeTruthy();
+    expect(compiled.querySelectorAll('#percorso .journey-entry').length).toBeGreaterThan(3);
+    expect(compiled.querySelector('#profilo .skills-group .skills')?.textContent).not.toContain('EF Core');
+    expect(compiled.querySelectorAll('.expertise-row')).toHaveLength(4);
+    expect(compiled.querySelector('.expertise-row h3')?.textContent).toBe('API e servizi');
+    expect(compiled.querySelector('.expertise-row p')?.textContent).toContain('Endpoint REST con ASP.NET Core');
   });
 
-  it('should report when the contact email is copied', async () => {
+  it('filters projects and advances a project preview carousel', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const frontendFilter = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.filters button'))
+      .find((button) => button.textContent?.includes('Frontend'));
+    frontendFilter?.click();
+    fixture.detectChanges();
+
+    expect(compiled.querySelectorAll('.project-card')).toHaveLength(3);
+    const cinePulseCard = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'))
+      .find((card) => card.textContent?.includes('CinePulse'));
+    const preview = cinePulseCard?.querySelector<HTMLImageElement>('.project-media img');
+    expect(preview?.getAttribute('src')).toBe('projects/cinepulse/cinepulse-catalogo.png');
+    cinePulseCard?.querySelector<HTMLButtonElement>('[aria-label="Immagine successiva di CinePulse"]')?.click();
+    fixture.detectChanges();
+
+    expect(preview?.getAttribute('src')).toBe('projects/cinepulse/cinepulse-home.png');
+
+    const backendFilter = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.filters button'))
+      .find((button) => button.textContent?.includes('Backend'));
+    backendFilter?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project-card')).toHaveLength(3);
+    expect(compiled.querySelector('.project-card:last-child h3')?.textContent).toBe('StockFlow');
+  });
+
+  it('keeps the 4Students endpoint preview interactive', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const endpoint = compiled.querySelector<HTMLButtonElement>('.api-tabs button:nth-child(2)');
+    endpoint?.click();
+    fixture.detectChanges();
+
+    expect(compiled.querySelector('.api-box pre')?.textContent).toContain('GET /api/TodoItems');
+  });
+
+  it('supports the full-screen menu and compact stack details panel', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    compiled.querySelector<HTMLButtonElement>('.menu-toggle')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('#site-menu')?.textContent).toContain('Chi sono');
+    expect(compiled.querySelector<HTMLButtonElement>('.menu-toggle')?.getAttribute('aria-expanded')).toBe('true');
+
+    compiled.querySelector<HTMLButtonElement>('.details-toggle')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('#stack-details')?.textContent).toContain('Un approccio end-to-end');
+  });
+
+  it('reports when the contact email is copied', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: { writeText }
     });
 
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
     const contactButton = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
       '[data-copy-email]'
@@ -118,73 +120,38 @@ describe('App', () => {
     expect(fixture.nativeElement.textContent).toContain('Copiato');
   });
 
-  it('should replace a broken project image with a fallback', async () => {
-    const fixture = TestBed.createComponent(App);
+  it('replaces a broken project preview with a fallback', () => {
+    const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
-    const image = (fixture.nativeElement as HTMLElement).querySelector('.media img') as HTMLImageElement;
+    const compiled = fixture.nativeElement as HTMLElement;
+    const image = compiled.querySelector('.project-card:nth-child(3) .project-media img') as HTMLImageElement;
     image.dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Anteprima non disponibile');
-    expect(fixture.nativeElement.querySelectorAll('.media img')).toHaveLength(1);
+    expect(compiled.textContent).toContain('Anteprima non disponibile');
   });
 
-  it('should show academic foundations alongside the current stack', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.textContent).toContain('Fondamenta accademiche');
-    expect(compiled.textContent).toContain('Modellazione E/R');
-    expect(compiled.textContent).toContain('HTML/CSS/JavaScript/PHP');
-    expect(compiled.textContent).toContain('Angular');
-  });
-
-  it('should render education, certifications and PCTO experiences without grade or languages', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.textContent).toContain('Corso ITS — corso developer full stack');
-    expect(compiled.textContent).toContain('Apuliadigital maker · In corso');
-    expect(compiled.textContent).toContain('Percorso orientato allo sviluppo software Full-Stack');
-    expect(compiled.textContent).toContain('Diploma in Informatica e Telecomunicazioni');
-    expect(compiled.textContent).not.toContain('70/100');
-    expect(compiled.textContent).toContain('IISS Colamonico Chiarulli');
-    expect(compiled.textContent).toContain('Introduction to Cybersecurity (2022)');
-    expect(compiled.textContent).toContain('Cybersecurity Essentials (2023)');
-    expect(compiled.textContent).not.toContain('Lingue');
-    expect(compiled.textContent).not.toContain('Italiano (madrelingua)');
-    expect(compiled.querySelectorAll('.timeline li')).toHaveLength(2);
-    const experiences = Array.from(compiled.querySelectorAll('.timeline li'));
-    expect(experiences[0].textContent).toContain('2023/2024');
-    expect(experiences[0].textContent).toContain('Auriga');
-    expect(experiences[0].textContent).toContain('manutenzione di codice Python');
-    expect(experiences[1].textContent).toContain('2022/2023');
-    expect(experiences[1].textContent).toContain('Happy Network');
-    expect(experiences[1].textContent).toContain('Gioia del Colle (BA)');
-    expect(compiled.textContent).toContain('Happy Network');
-    expect(compiled.textContent).toContain('Cisco Packet Tracer');
-    expect(compiled.textContent).toContain('Auriga');
-    expect(compiled.textContent).toContain('presentazione finale del percorso');
-    expect(compiled.textContent).not.toContain('Percorso in aggiornamento');
-  });
-
-  it('should show area, email and LinkedIn without phone or birth date', async () => {
-    const fixture = TestBed.createComponent(App);
+  it('keeps education, experience, academic foundations and contact details', async () => {
+    const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const text = compiled.textContent ?? '';
 
+    expect(text).toContain('Fondamenta accademiche');
+    expect(text).toContain('Modellazione E/R');
+    expect(text).toContain('HTML/CSS/JavaScript/PHP');
+    expect(text).toContain('Developer Full-Stack');
+    expect(text).toContain('Apuliadigital maker');
+    expect(text).toContain('Informatica e Telecomunicazioni');
+    expect(text).toContain('Introduction to Cybersecurity (2022)');
+    expect(text).toContain('Cybersecurity Essentials (2023)');
+    expect(text).toContain('Happy Network');
     expect(text).toContain('Cassano delle Murge (BA)');
     expect(compiled.querySelector('a[href="mailto:Giorgio.smaldino@gmail.com"]')).toBeTruthy();
-    expect(
-      compiled.querySelector(
-        'a[href="https://www.linkedin.com/in/giorgio-smaldino-66523a298/"]'
-      )
-    ).toBeTruthy();
+    expect(compiled.querySelector('a[href="https://www.linkedin.com/in/giorgio-smaldino-66523a298/"]')).toBeTruthy();
+    expect(compiled.querySelector('[aria-label="LinkedIn"] svg')).toBeTruthy();
+    expect(compiled.querySelector('[aria-label="GitHub"] svg')).toBeTruthy();
     expect(text).not.toMatch(/\+39|\b3\d{2}[\s.-]?\d{6,7}\b/);
     expect(text).not.toMatch(/\bnat[oa]\s+il\b|\bdata\s+di\s+nascita\b/i);
-    expect(compiled.querySelector('a[href="cv.pdf"]')).toBeNull();
   });
 });

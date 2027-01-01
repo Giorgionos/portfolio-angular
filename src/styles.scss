@@ -1,12 +1,22 @@
+@use './app/home-page/home-page';
+@use './app/home-page/home-dark-theme';
+
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background: #0b0d13;
-  color: #eef1f8;
+  background: #090d11;
+  color: #edf1eb;
   overflow-x: hidden;
+  font-family: "Inter Variable", "Segoe UI", sans-serif;
+}
+
+:root {
+  --font-display: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", Consolas, monospace;
 }
 
 *,
@@ -19,6 +29,16 @@ button,
 a {
   color: inherit;
   font: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 button {
@@ -37,12 +57,12 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #4ade80;
+  outline: 2px solid #a4efc1;
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.16);
+  box-shadow: 0 0 0 4px rgba(164, 239, 193, 0.16);
 }
 
 ::selection {
-  color: #08120c;
-  background: #4ade80;
+  color: #09110d;
+  background: #a4efc1;
 }

@@ -1,0 +1,127 @@
+@if (project(); as item) {
+  <div class="case-page">
+    <header class="case-nav">
+      <div class="container nav-inner">
+        <a routerLink="/" fragment="inizio" class="case-logo" aria-label="Torna al portfolio">Giorgio<span>.</span></a>
+        <a routerLink="/" fragment="progetti" class="back-link"><span aria-hidden="true">←</span> Tutti i progetti</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="case-hero">
+        <div class="container case-hero-inner">
+          <span class="case-kicker" appReveal>Case study <span>·</span> {{ categoryLabel(item) }}</span>
+          <h1 appReveal>{{ item.title }}<span>.</span></h1>
+          <p class="case-summary" appReveal>{{ item.summary }}</p>
+          <div class="case-meta" appReveal>
+            <span><strong>Ruolo</strong>{{ item.role }}</span>
+            <span><strong>Stato</strong>{{ item.status }}</span>
+            @if (item.repoUrl) {
+              <a [href]="item.repoUrl" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+            } @else {
+              <span><strong>Codice</strong>Su richiesta</span>
+            }
+            @if (item.liveUrl) { <a [href]="item.liveUrl" target="_blank" rel="noopener noreferrer">Demo ↗</a> }
+          </div>
+        </div>
+        <div class="case-hero-orbit" aria-hidden="true"></div>
+      </section>
+
+      <div class="case-paper">
+        <div class="container case-content">
+          <section class="case-intro" appReveal>
+            <div class="case-section-label">Il contesto</div>
+            <div class="intro-copy"><h2>La storia del progetto</h2><p>{{ item.overview }}</p></div>
+          </section>
+
+          @if (item.visual) {
+            <section class="case-visual" aria-label="Schema del progetto" appReveal>
+              <app-project-visual [visual]="item.visual" [projectName]="item.title" />
+            </section>
+          }
+
+          @if (item.images.length > 0) {
+            <section class="gallery" aria-label="Galleria del progetto" appReveal>
+              @if (!imageUnavailable()) {
+                <figure class="featured-image">
+                  <img
+                    [src]="item.images[activeImageIndex()]"
+                    [alt]="item.imageCaptions?.[activeImageIndex()] ?? item.title + ' — schermata ' + (activeImageIndex() + 1)"
+                    (error)="onImageError()"
+                  />
+                  <figcaption>
+                    <span class="image-counter">0{{ activeImageIndex() + 1 }} / 0{{ item.images.length }}</span>
+                    {{ item.imageCaptions?.[activeImageIndex()] ?? item.title }}
+                  </figcaption>
+                </figure>
+              } @else {
+                <p class="image-fallback">Screenshot non ancora acquisiti — anteprima concettuale</p>
+              }
+              <div class="gallery-thumbnails" role="group" [attr.aria-label]="'Scegli una schermata di ' + item.title">
+                @for (image of item.images; track index; let index = $index) {
+                  <button
+                    type="button"
+                    class="thumbnail"
+                    [class.active]="activeImageIndex() === index"
+                    [attr.aria-label]="'Mostra: ' + (item.imageCaptions?.[index] ?? 'schermata ' + (index + 1))"
+                    [attr.aria-pressed]="activeImageIndex() === index"
+                    (click)="setActiveImage(index)"
+                  ><img [src]="image" alt="" loading="lazy" (error)="onImageError()" /></button>
+                }
+              </div>
+            </section>
+          }
+
+          <section class="chapters" aria-label="Capitoli del progetto">
+            <header class="story-heading" appReveal>
+              <span class="case-section-label">Dietro le decisioni</span>
+              <h2>Dal bisogno alle scelte concrete.</h2>
+              <p>Le scelte che hanno guidato il lavoro e il modo in cui prendono forma nel progetto.</p>
+            </header>
+            @for (chapter of item.chapters; track chapter.title) {
+              <article class="chapter" appReveal>
+                <div class="chapter-copy">
+                  <span class="chapter-eyebrow">{{ chapter.eyebrow }}</span>
+                  <h3>{{ chapter.title }}</h3>
+                </div>
+                <p class="chapter-body">{{ chapter.body }}</p>
+              </article>
+            }
+          </section>
+
+          <details class="technical-notes" appReveal>
+            <summary>
+              <span><small>Vuoi approfondire?</small><strong>Stack e nota tecnica</strong></span>
+              <span class="notes-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="technical-content">
+              <section>
+                <span class="chapter-eyebrow">Gli strumenti</span>
+                <h3>Stack</h3>
+                <div class="stack-tags">
+                  @for (tech of item.tech; track tech) { <span>{{ tech }}</span> }
+                </div>
+              </section>
+              @if (item.technicalNote) {
+                <section>
+                  <span class="chapter-eyebrow">Nota di progetto</span>
+                  <h3>Un dettaglio da tenere presente</h3>
+                  <p class="technical-note">{{ item.technicalNote }}</p>
+                </section>
+              }
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="case-footer"><div class="container"><a routerLink="/" fragment="progetti">← Torna ai progetti</a><span>Giorgio Smaldino · Portfolio</span></div></footer>
+  </div>
+} @else {
+  <main class="not-found">
+    <span class="case-kicker">404 / Progetto non trovato</span>
+    <h1>Questa storia<br />non è qui.</h1>
+    <a routerLink="/" fragment="progetti">Torna ai progetti <span aria-hidden="true">↗</span></a>
+  </main>
+}

@@ -1,0 +1,305 @@
+<div class="home-page">
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" routerLink="/" fragment="inizio" aria-label="Giorgio Smaldino, torna all'inizio">
+      Giorgio<span>.</span><small>portfolio</small>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-menu"
+      [attr.aria-label]="menuOpen() ? 'Chiudi il menu' : 'Apri il menu'"
+      (click)="toggleMenu()"
+    >
+      <span>{{ menuOpen() ? 'Chiudi' : 'Menu' }}</span>
+      <i [class.active]="menuOpen()" aria-hidden="true"><b></b><b></b></i>
+    </button>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <nav id="site-menu" class="menu-overlay" aria-label="Navigazione principale" aria-modal="true" role="dialog">
+    <span class="menu-caption">Esplora il portfolio <span>↘</span></span>
+    <a routerLink="/" fragment="inizio" (click)="closeMenu()"><small>01</small> Home <span>↗</span></a>
+    <a routerLink="/" fragment="profilo" (click)="closeMenu()"><small>02</small> Chi sono <span>↗</span></a>
+    <a routerLink="/" fragment="progetti" (click)="closeMenu()"><small>03</small> Progetti <span>↗</span></a>
+    <a routerLink="/" fragment="contatti" (click)="closeMenu()"><small>04</small> Contatti <span>↗</span></a>
+    <p>Giorgio Smaldino · Junior Full-Stack Developer</p>
+  </nav>
+}
+
+<main>
+  <section
+    id="inizio"
+    class="hero"
+    [style.--mouse-x]="pointerX() + 'px'"
+    [style.--mouse-y]="pointerY() + 'px'"
+    [style.--scroll-y]="scrollOffset() + 'px'"
+  >
+    <div class="hero-scene" aria-hidden="true">
+      <div class="scene-grid"></div>
+      <div class="scene-orbit orbit-one"></div>
+      <div class="scene-orbit orbit-two"></div>
+      <div class="scene-sun"></div>
+      <span class="scene-star star-one">✳</span>
+      <span class="scene-star star-two">✦</span>
+      <span class="scene-star star-three">·</span>
+      <span class="scene-note">BA · ITALY</span>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow hero-enter hero-enter-one"><span class="status-dot"></span> Ciao, sono Giorgio · disponibile a nuove sfide</span>
+        <h1 class="hero-enter hero-enter-two">Idee chiare,<br /><span>codice che prende</span><br />forma.</h1>
+        <p class="hero-role hero-enter hero-enter-three">Junior Full-Stack / .NET Developer</p>
+        <p class="hero-description hero-enter hero-enter-four">
+          Sto crescendo come sviluppatore full stack: mi piace capire cosa succede dietro un’app e
+          prendermi cura anche di quello che vede chi la usa.
+        </p>
+        <div class="hero-actions hero-enter hero-enter-five">
+          <a class="cta" routerLink="/" fragment="progetti">Scopri i progetti <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:Giorgio.smaldino@gmail.com">Scrivimi <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art" appReveal>
+        <div class="hero-facts" aria-label="In breve">
+          <span><strong>{{ projectCount }}</strong> progetti</span>
+          <span><strong>{{ backendProjectCount }}</strong> API .NET</span>
+          <span><strong>1</strong> percorso ITS in corso</span>
+        </div>
+        <figure class="hero-quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            Imparo soprattutto facendo: parto da un problema concreto e provo a costruire qualcosa di utile.
+          </blockquote>
+          <figcaption>
+            <span>Il mio modo di imparare</span>
+            <a routerLink="/" fragment="profilo">Più su di me <span aria-hidden="true">↘</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <a class="scroll-cue" routerLink="/" fragment="profilo"><span></span> Scorri per esplorare</a>
+  </section>
+
+  <div class="paper">
+    <div class="container story">
+      <section id="profilo" class="profile-section story-section" appReveal>
+        <div class="section-kicker">01 / Profilo <span>—</span></div>
+        <div class="profile-copy">
+          <h2>Mi piace capire come funzionano le cose.<br /><em>Poi provo a costruirle.</em></h2>
+          <p>
+            Sono Giorgio, vivo a Cassano delle Murge e sto seguendo un percorso ITS da developer
+            full stack. Imparo soprattutto facendo: parto da un problema concreto, provo a
+            costruire qualcosa di utile e poi ci torno sopra per capire cosa si può migliorare.
+            In questo periodo lavoro soprattutto con .NET e Angular, tra API, database,
+            interfacce e test.
+          </p>
+          <div class="skills-group" aria-label="Tecnologie e basi accademiche">
+            <span class="skills-label">Stack attuale</span>
+            <div class="skills"><span>.NET</span><span>C#</span><span>Angular</span><span>TypeScript</span><span>SQL</span><span>xUnit</span></div>
+            <span class="skills-label">Fondamenta accademiche</span>
+            <div class="skills skills-academic"><span>Modellazione E/R</span><span>SQL</span><span>C++</span><span>Java</span><span>Python</span><span>HTML/CSS/JavaScript/PHP</span></div>
+          </div>
+          <button
+            class="details-toggle"
+            type="button"
+            [attr.aria-expanded]="detailsOpen()"
+            aria-controls="stack-details"
+            (click)="toggleDetails()"
+          >{{ detailsOpen() ? '−' : '+' }} Stack &amp; dettagli</button>
+          @if (detailsOpen()) {
+            <aside id="stack-details" class="details-panel">
+              <strong>Un approccio end-to-end</strong>
+              <p>Dal modello dei dati alle API, fino a interfacce accessibili e testabili. Mi interessano architetture leggibili, qualità del dato e feedback rapidi.</p>
+              <span>.NET · C# · ASP.NET Core · Angular · TypeScript · SQL · xUnit · Vitest</span>
+            </aside>
+          }
+        </div>
+      </section>
+
+      <section id="percorso" class="quality-section journey-section story-section" appReveal>
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Formazione &amp; percorso</div><h2>Formazione e Esperienze.</h2></div>
+          <p class="quality-intro">Formazione e prime esperienze che accompagnano il mio percorso da developer.</p>
+        </div>
+        <div class="journey-layout">
+          <div class="journey-column">
+            <div class="journey-column-heading"><span>Formazione</span><span>03 tappe</span></div>
+            <ol class="journey-timeline">
+              <li class="journey-entry education-current" appReveal>
+                <span class="journey-date">In corso</span>
+                <div class="journey-copy">
+                  <div class="education-heading"><h3>Developer Full-Stack</h3><span class="education-badge">ITS</span></div>
+                  <p class="education-meta">Apuliadigital maker</p>
+                  <p class="education-description">Un percorso pratico di sviluppo software, con focus su .NET e Angular.</p>
+                </div>
+              </li>
+              <li class="journey-entry" appReveal>
+                <span class="journey-date">Diploma</span>
+                <div class="journey-copy">
+                  <h3>Informatica e Telecomunicazioni</h3>
+                  <p class="education-meta">IISS Colamonico Chiarulli · Acquaviva delle Fonti (BA)</p>
+                </div>
+              </li>
+              <li class="journey-entry" appReveal>
+                <span class="journey-date">2022—23</span>
+                <div class="journey-copy">
+                  <h3>Certificazioni Cisco</h3>
+                  <p class="education-description">Introduction to Cybersecurity (2022) e Cybersecurity Essentials (2023).</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="journey-column experience-column">
+            <div class="journey-column-heading"><span>Esperienze · PCTO</span><span>02 esperienze</span></div>
+            <div class="experience-timeline">
+              @for (item of pctoExperiences; track item.period) {
+                <article class="journey-entry experience-entry" appReveal>
+                  <span class="journey-date">{{ item.period }}</span>
+                  <div class="journey-copy">
+                    <h3>{{ item.organization }}</h3>
+                    <p class="education-description">{{ item.description }}</p>
+                  </div>
+                </article>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approccio" class="expertise-section story-section" appReveal>
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Ambiti tecnici</div><h2>Competenze applicate.</h2></div>
+          <p class="quality-intro">Attività e strumenti presenti nei progetti selezionati.</p>
+        </div>
+        <div class="expertise-list">
+          <article class="expertise-row">
+            <span class="expertise-index">01</span>
+            <h3>API e servizi</h3>
+            <p>Endpoint REST con ASP.NET Core, autenticazione e autorizzazione per le risorse personali.</p>
+            <span class="expertise-tools">4Students · UniRoom</span>
+          </article>
+          <article class="expertise-row">
+            <span class="expertise-index">02</span>
+            <h3>Interfacce web</h3>
+            <p>Applicazioni Angular e React organizzate in schermate e flussi dedicati.</p>
+            <span class="expertise-tools">Angular · React</span>
+          </article>
+          <article class="expertise-row">
+            <span class="expertise-index">03</span>
+            <h3>Modelli e persistenza</h3>
+            <p>Modellazione relazionale e accesso ai dati con EF Core, SQL Server e SQLite.</p>
+            <span class="expertise-tools">EF Core · SQL Server · SQLite</span>
+          </article>
+          <article class="expertise-row">
+            <span class="expertise-index">04</span>
+            <h3>Test automatici</h3>
+            <p>Verifica dei flussi e delle regressioni con test backend e frontend.</p>
+            <span class="expertise-tools">xUnit · Vitest</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="progetti" class="projects-section story-section" appReveal>
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Lavori selezionati</div><h2>Progetti <em>selezionati.</em></h2></div>
+          <div class="filters" aria-label="Filtra i progetti">
+            <button type="button" [class.active]="filter() === 'all'" [attr.aria-pressed]="filter() === 'all'" (click)="setFilter('all')">Tutti</button>
+            <button type="button" [class.active]="filter() === 'backend'" [attr.aria-pressed]="filter() === 'backend'" (click)="setFilter('backend')">Backend</button>
+            <button type="button" [class.active]="filter() === 'frontend'" [attr.aria-pressed]="filter() === 'frontend'" (click)="setFilter('frontend')">Frontend</button>
+          </div>
+        </div>
+
+        <div #projectGrid class="project-grid" aria-live="polite">
+          @for (project of filteredProjects(); track project.slug; let index = $index) {
+            <article class="project-card" appReveal [style.--card-index]="index">
+              <div class="project-media" [class.has-image]="project.images.length > 0">
+                <div class="media-layer layer-back"></div>
+                <div class="media-layer layer-front"></div>
+                @if (project.images.length > 0 && !imageFailed(project.id)) {
+                  <img [src]="currentImage(project)" [alt]="'Anteprima di ' + project.title" (error)="onImageError(project.id)" loading="lazy" />
+                } @else if (project.images.length > 0) {
+                  <div class="image-fallback" role="img" aria-label="Anteprima non disponibile"><span>{{ project.title }}</span><small>Anteprima non disponibile</small></div>
+                } @else if (currentSample(project); as sample) {
+                  <div class="api-box">
+                    <div class="api-bar"><span>{{ project.title }} API</span><div class="api-tabs">
+                      @for (endpoint of project.apiSamples; track endpoint.id) {
+                        <button type="button" [class.active]="endpoint.id === sample.id" (click)="selectEndpoint(project.id, endpoint.id)">{{ endpoint.label }}</button>
+                      }
+                    </div></div>
+                    <pre><code><strong>{{ sample.method }}</strong> {{ sample.path }}
+<span class="ok">{{ sample.status }}</span>
+
+{{ sample.body }}</code></pre>
+                  </div>
+                } @else if (project.visual) {
+                  <app-project-visual [visual]="project.visual" [projectName]="project.title" />
+                } @else if (!project.visual) {
+                  <div class="project-placeholder"><span>{{ project.title }}</span><small>{{ project.role ?? 'Progetto' }}</small></div>
+                }
+                @if (project.images.length > 1) {
+                  <div class="carousel-controls" [attr.aria-label]="'Anteprime ' + project.title">
+                    <button type="button" [attr.aria-label]="'Immagine precedente di ' + project.title" (click)="changeImage(project, -1)">←</button>
+                    <span>{{ (activeImages()[project.id] ?? 0) + 1 }} / {{ project.images.length }}</span>
+                    <button type="button" [attr.aria-label]="'Immagine successiva di ' + project.title" (click)="changeImage(project, 1)">→</button>
+                  </div>
+                }
+                <span class="media-index">0{{ index + 1 }} / 0{{ filteredProjects().length }}</span>
+              </div>
+              <div class="project-body">
+                <h3>{{ project.title }}</h3>
+                <div class="project-meta"><span>{{ project.role }}</span><span>{{ project.status }}</span></div>
+                <p>{{ project.summary }}</p>
+                <div
+                  class="project-tech-logos"
+                  role="img"
+                  [attr.aria-label]="'Tecnologie: ' + project.tech.join(', ')"
+                >
+                  @for (logo of projectTechLogos(project); track logo.icon.slug) {
+                    <svg viewBox="0 0 24 24" [attr.title]="logo.label" aria-hidden="true">
+                      <path [attr.d]="logo.icon.path" />
+                    </svg>
+                  }
+                </div>
+                <a class="project-link" [routerLink]="['/projects', project.slug]">Approfondisci <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<section id="contatti" class="contact-section">
+  <div class="container contact-inner">
+    <div class="contact-copy">
+      <div class="section-kicker">05 / Contatti</div>
+      <h2>Contatti.</h2>
+      <p class="contact-area">Area · {{ area }}</p>
+      <p>Per informazioni sui progetti e contatti professionali, scrivimi via email o LinkedIn.</p>
+    </div>
+    <div class="contact-panel">
+      <div class="contact-actions">
+        <a class="contact-email" [href]="'mailto:' + email">{{ email }} <span aria-hidden="true">↗</span></a>
+        <button class="contact-copy-button" type="button" data-copy-email (click)="copyEmail()">{{ emailCopyStatus() ?? 'Copia email' }}</button>
+      </div>
+      <div class="contact-socials" aria-label="Profili social">
+        <a class="social-link" [href]="linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 9H7.1v11.45H3.56V9Z" /></svg>
+        </a>
+        <a class="social-link" href="https://github.com/Giorgionos" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="socialIcons.github.path" /></svg>
+        </a>
+      </div>
+      <p class="copy-feedback" aria-live="polite">{{ emailCopyStatus() }}</p>
+    </div>
+  </div>
+</section>
+
+<footer class="container footer"><span>© 2026 Giorgio Smaldino</span><a routerLink="/" fragment="inizio">Torna all’inizio ↑</a></footer>
+</div>

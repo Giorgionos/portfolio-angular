@@ -54,6 +54,22 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Portfolio and GitHub Pages
+
+The home page uses standalone components and Signals. Project case studies are available at
+`/projects/:slug`; Angular's hash location strategy keeps those links usable on GitHub Pages,
+and view transitions fall back to the browser's normal navigation behavior when unsupported.
+Builds use the `/portfolio-angular/` base href. The GitHub Actions workflow builds and deploys
+the production application to GitHub Pages.
+
+Project copy, chapter summaries, technology stacks, optional live/repository links, and relative
+image paths are maintained in `src/app/data/projects.data.ts`. Project screenshots live under
+`public/projects/`. Scroll reveals use the reusable `appReveal` directive and respect reduced
+motion preferences. The portfolio uses a dark editorial palette; project pages lead with
+narrative chapters and keep the expanded technical inventory available on demand.
+StockFlow is documented as an in-progress frontend project; its backend and database are left
+unspecified until confirmed. Display, body, and technical-label fonts are self-hosted.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
